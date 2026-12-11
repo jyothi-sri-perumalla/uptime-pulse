@@ -1,7 +1,7 @@
 const Monitor = require('../models/Monitor');
 const { runCheck } = require('./checker');
 
-const TICK_MS = 30 * 1000; // how often we look for monitors that are due
+const TICK_MS = 10 * 1000; // how often we look for monitors that are due
 const BATCH_SIZE = 10; // max checks running at the same time
 let running = false; // prevents two ticks overlapping if one is slow
 

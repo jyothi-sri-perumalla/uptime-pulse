@@ -6,7 +6,7 @@ const TIMEOUT_MS = () => Number(process.env.CHECK_TIMEOUT_MS) || 10000;
 
 // Pings one monitor, stores the result, and updates the monitor's latest status.
 async function runCheck(monitor) {
-  const started = Date.now();
+  let started = Date.now();
   let status = 'down';
   let statusCode = null;
   let error = null;
@@ -14,6 +14,7 @@ async function runCheck(monitor) {
   try {
     // Re-validated on every run: a hostname's DNS records can change after it was first saved.
     await assertPublicUrl(monitor.url);
+    started = Date.now(); // time only the request itself, not our DNS safety check
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS());
